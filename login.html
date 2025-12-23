@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NextStop | Login</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* LOGIN CARD */
+.login-card {
+  width: 360px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.login-card h1 {
+  margin: 0;
+  color: #1abc9c;
+}
+
+.tagline {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 20px;
+  background: #1abc9c;
+  border: none;
+  color: white;
+  font-size: 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #159a80;
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #999;
+}
+
+/* HIDE OTP INITIALLY */
+#otpSection {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+  <h1>NextStop</h1>
+  <p class="tagline">Your neighbourhood van, now just a click away</p>
+
+  <!-- MOBILE / EMAIL -->
+  <input type="text" id="userInput" placeholder="Enter mobile number or email">
+
+  <button onclick="showOTP()">Send OTP</button>
+
+  <!-- OTP SECTION -->
+  <div id="otpSection">
+    <input type="number" id="otpInput" placeholder="Enter OTP">
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div class="footer">
+    Secure login • No password required
+  </div>
+</div>
+
+<script>
+function showOTP() {
+  let user = document.getElementById("userInput").value;
+  if (user === "") {
+    alert("Please enter mobile number or email");
+    return;
+  }
+  document.getElementById("otpSection").style.display = "block";
+}
+
+function login() {
+  let otp = document.getElementById("otpInput").value;
+  if (otp === "") {
+    alert("Please enter OTP");
+    return;
+  }
+  // Any OTP accepted (prototype)
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

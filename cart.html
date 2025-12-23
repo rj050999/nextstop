@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NextStop | Cart</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f9;
+}
+
+.container {
+  width: 70%;
+  margin: 50px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+button {
+  background: #1abc9c;
+  border: none;
+  padding: 6px 10px;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  margin: 0 3px;
+}
+
+.remove-btn {
+  background: #e74c3c;
+}
+
+.total {
+  text-align: right;
+  font-size: 18px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🧾 Your Cart</h2>
+
+  <table id="cartTable">
+    <tr>
+      <th>Product</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Subtotal</th>
+      <th>Action</th>
+    </tr>
+  </table>
+
+  <div class="total" id="totalAmount"></div>
+
+  <br>
+  <button onclick="location.href='payment.html'">Proceed to Pay</button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let table = document.getElementById("cartTable");
+let total = 0;
+
+function renderCart() {
+  // reset table
+  table.innerHTML = `
+    <tr>
+      <th>Product</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Subtotal</th>
+      <th>Action</th>
+    </tr>
+  `;
+
+  total = 0;
+
+  cart.forEach((item, index) => {
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = item.name;
+    row.insertCell(1).innerText = "₹" + item.price;
+
+    row.insertCell(2).innerHTML = `
+      <button onclick="decreaseQty(${index})">-</button>
+      ${item.qty}
+      <button onclick="increaseQty(${index})">+</button>
+    `;
+
+    row.insertCell(3).innerText = "₹" + (item.price * item.qty);
+
+    row.insertCell(4).innerHTML = `
+      <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+    `;
+
+    total += item.price * item.qty;
+  });
+
+  document.getElementById("totalAmount").innerHTML =
+    "<strong>Total: ₹" + total + "</strong>";
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function increaseQty(index) {
+  cart[index].qty += 1;
+  renderCart();
+}
+
+function decreaseQty(index) {
+  cart[index].qty -= 1;
+  if (cart[index].qty === 0) {
+    cart.splice(index, 1);
+  }
+  renderCart();
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  renderCart();
+}
+
+// Initial load
+renderCart();
+</script>
+
+</body>
+</html>

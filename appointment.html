@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NextStop | Appointment</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #eef2f7;
+}
+
+.card {
+  width: 420px;
+  margin: 60px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+button {
+  background: #1abc9c;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f4f6f9;
+  border-radius: 6px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h3>📅 Book Appointment</h3>
+
+  <label>Select Date</label>
+  <input type="date" id="date">
+
+  <label>Select Time Slot</label>
+  <select id="time">
+    <option value="">-- Select Time --</option>
+    <option value="10">10:00 – 11:00</option>
+    <option value="11">11:00 – 12:00</option>
+    <option value="12">12:00 – 1:00</option>
+    <option value="13">1:00 – 2:00</option>
+    <option value="14">2:00 – 3:00</option>
+    <option value="15">3:00 – 4:00</option>
+    <option value="16">4:00 – 5:00</option>
+    <option value="17">5:00 – 6:00</option>
+  </select>
+
+  <button onclick="confirmAppointment()">Confirm Appointment</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+const scheduleMap = {
+  10: "Hinjewadi",
+  11: "Wakad",
+  12: "Baner",
+  13: "Balewadi",
+  14: "Koregaon Park",
+  15: "Kalyani Nagar",
+  16: "Viman Nagar",
+  17: "Magarpatta"
+};
+
+function confirmAppointment() {
+  let date = document.getElementById("date").value;
+  let time = document.getElementById("time").value;
+
+  if (!date || !time) {
+    alert("Please select date and time");
+    return;
+  }
+
+  let location = scheduleMap[time];
+
+  let appointment = {
+    date,
+    time,
+    location
+  };
+
+  localStorage.setItem("appointment", JSON.stringify(appointment));
+
+  let result = document.getElementById("result");
+  result.style.display = "block";
+  result.innerHTML = `
+    <strong>✅ Appointment Confirmed</strong><br><br>
+    📅 Date: ${date}<br>
+    ⏰ Time Slot: ${time}:00 – ${parseInt(time)+1}:00<br>
+    📍 Van Location: <strong>${location}, Pune</strong>
+  `;
+}
+</script>
+
+</body>
+</html>

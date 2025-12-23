@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NextStop | Shop</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f9;
+  margin: 0;
+}
+
+/* NAVBAR */
+.nav {
+  background: #1abc9c;
+  padding: 15px;
+  color: white;
+  text-align: right;
+}
+.nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+/* CONTAINER */
+.container {
+  width: 85%;
+  margin: auto;
+}
+
+/* GRID LAYOUT */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* IMAGE BOX */
+.image-box {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* IMAGE */
+.product-img {
+  max-width: 160px;
+  max-height: 160px;
+  object-fit: contain;
+}
+
+/* BUTTON */
+button {
+  background: #1abc9c;
+  border: none;
+  padding: 8px 12px;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* CART BAR */
+#cartBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #1abc9c;
+  color: white;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;   /* IMPORTANT */
+  gap: 10px;
+}
+
+/* Text section */
+#cartBar span {
+  font-weight: bold;
+}
+
+/* Button fix */
+#cartBar button {
+  background: white;
+  color: #1abc9c;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;      /* PREVENTS BUTTON BREAK */
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="nav">
+  <a href="orders.html">My Orders</a>
+  <a href="profile.html">Profile</a>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+
+  <h2 style="margin-top:25px;">
+    🛒 Products Available in Van (Pune)
+  </h2>
+
+  <div class="product-grid">
+
+    <div class="card">
+      <div class="image-box">
+        <img src="images/sunscreen.jpg" class="product-img">
+      </div>
+      <p><strong>SPF 50 Sunscreen</strong></p>
+      <p>₹299</p>
+      <button onclick="addToCart('SPF 50 Sunscreen', 299)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <div class="image-box">
+        <img src="images/niacinamide.jpg" class="product-img">
+      </div>
+      <p><strong>Niacinamide Serum</strong></p>
+      <p>₹499</p>
+      <button onclick="addToCart('Niacinamide Serum', 499)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <div class="image-box">
+        <img src="images/hyaluronic acid serum.jpg" class="product-img">
+      </div>
+      <p><strong>Hyaluronic Acid Serum</strong></p>
+      <p>₹399</p>
+      <button onclick="addToCart('Hyaluronic Acid Serum', 399)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <div class="image-box">
+        <img src="images/skin brightening cream.jpg" class="product-img">
+      </div>
+      <p><strong>Skin Brightening Cream</strong></p>
+      <p>₹259</p>
+      <button onclick="addToCart('Skin Brightening Cream', 259)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <div class="image-box">
+        <img src="images/anti aging cream.jpg" class="product-img">
+      </div>
+      <p><strong>Anti-aging Cream</strong></p>
+      <p>₹459</p>
+      <button onclick="addToCart('Anti-aging Cream', 459)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <div class="image-box">
+        <img src="images/vitamin c cream.jpg" class="product-img">
+      </div>
+      <p><strong>Vitamin C Serum</strong></p>
+      <p>₹199</p>
+      <button onclick="addToCart('Vitamin C Serum', 199)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <div class="image-box">
+        <img src="images/anti wrinkle cream.jpg" class="product-img">
+      </div>
+      <p><strong>Anti-wrinkle Cream</strong></p>
+      <p>₹259</p>
+      <button onclick="addToCart('Anti-wrinkle Cream', 259)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <div class="image-box">
+        <img src="images/acne.jpg" class="product-img">
+      </div>
+      <p><strong>Acne Cream</strong></p>
+      <p>₹449</p>
+      <button onclick="addToCart('Acne Cream', 449)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <div class="image-box">
+        <img src="images/radiance cream.jpg" class="product-img">
+      </div>
+      <p><strong>Radiance Cream</strong></p>
+      <p>₹559</p>
+      <button onclick="addToCart('Radiance Cream', 559)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <div class="image-box">
+        <img src="images/eye.jpg" class="product-img">
+      </div>
+      <p><strong>Under Eye Cream</strong></p>
+      <p>₹199</p>
+      <button onclick="addToCart('Under Eye Cream', 199)">Add to Cart</button>
+    </div>
+
+  </div>
+
+  <p style="margin:30px 0;">
+    📦 Delivery on next van visit to your area in Pune.
+  </p>
+
+</div>
+
+<!-- CART BAR -->
+<div id="cartBar">
+  🛒 Items in Cart: <span id="cartCount">0</span>
+  <button onclick="location.href='cart.html'">View Cart</button>
+</div>
+
+<script>
+function addToCart(name, price) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let item = cart.find(p => p.name === name);
+
+  if (item) {
+    item.qty += 1;
+  } else {
+    cart.push({ name: name, price: price, qty: 1 });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById("cartCount").innerText = count;
+}
+
+window.onload = updateCartCount;
+</script>
+
+</body>
+</html>

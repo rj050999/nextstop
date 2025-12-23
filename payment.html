@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NextStop | Payment</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f9;
+}
+
+.card {
+  width: 420px;
+  margin: 80px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+button {
+  background: #1abc9c;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h3>💳 Payment</h3>
+  <p id="payAmount"></p>
+
+  <button onclick="payNow()">Pay Now</button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+document.getElementById("payAmount").innerHTML =
+  "<strong>Total Payable: ₹" + total + "</strong>";
+
+function payNow() {
+  if (cart.length === 0) {
+    alert("Cart is empty");
+    return;
+  }
+
+  let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+  let newOrder = {
+    id: "ORD" + Date.now(),
+    items: cart,
+    total: total,
+    date: new Date().toLocaleDateString(),
+    status: "Confirmed"
+  };
+
+  orders.push(newOrder);
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  // clear cart after payment
+  localStorage.removeItem("cart");
+
+  alert("Payment Successful!");
+  window.location.href = "orders.html";
+}
+</script>
+
+</body>
+</html>

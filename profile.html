@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NextStop | Profile</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f9;
+}
+
+.card {
+  width: 420px;
+  margin: 60px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+.section {
+  margin-top: 20px;
+  padding: 15px;
+  background: #eef2f7;
+  border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h3>👤 My Profile</h3>
+
+  <p><strong>Name:</strong> User</p>
+  <p><strong>City:</strong> Pune</p>
+
+  <div class="section" id="appointmentSection">
+    <strong>📅 My Appointment</strong><br>
+    <p id="appointmentDetails">No appointment booked</p>
+  </div>
+</div>
+
+<script>
+let appointment = JSON.parse(localStorage.getItem("appointment"));
+
+if (appointment) {
+  document.getElementById("appointmentDetails").innerHTML = `
+    📅 Date: ${appointment.date}<br>
+    ⏰ Time: ${appointment.time}<br>
+    📍 Location: ${appointment.location}
+  `;
+}
+</script>
+
+</body>
+</html>

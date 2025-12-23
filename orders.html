@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NextStop | My Orders</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f9;
+}
+
+.container {
+  width: 70%;
+  margin: 50px auto;
+}
+
+.order-card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.items {
+  margin-top: 10px;
+  padding-left: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>📦 My Orders</h2>
+  <div id="ordersContainer"></div>
+</div>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let container = document.getElementById("ordersContainer");
+
+if (orders.length === 0) {
+  container.innerHTML = "<p>No orders placed yet.</p>";
+} else {
+  orders.reverse().forEach(order => {
+    let div = document.createElement("div");
+    div.className = "order-card";
+
+    let itemsHTML = "";
+    order.items.forEach(item => {
+      itemsHTML += `<li>${item.name} × ${item.qty}</li>`;
+    });
+
+    div.innerHTML = `
+      <strong>Order ID:</strong> ${order.id}<br>
+      <strong>Date:</strong> ${order.date}<br>
+      <strong>Status:</strong> ${order.status}<br>
+      <strong>Total:</strong> ₹${order.total}
+      <ul class="items">${itemsHTML}</ul>
+    `;
+
+    container.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
